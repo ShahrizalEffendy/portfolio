@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Image Placeholder Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0e27, #1a1f3a);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            text-align: center;
+            background: rgba(26, 31, 58, 0.8);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #00d4ff;
+            max-width: 600px;
+        }
+        h1 {
+            color: #64ffda;
+            margin-bottom: 1rem;
+        }
+        .instructions {
+            margin: 2rem 0;
+            text-align: left;
+            line-height: 1.8;
+        }
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        canvas {
+            border: 3px solid #00d4ff;
+            border-radius: 50%;
+            margin: 2rem 0;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        button {
+            background: linear-gradient(135deg, #00d4ff, #64ffda);
+            color: #0a0e27;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .input-group {
+            margin: 1.5rem 0;
+        }
+        input {
+            background: rgba(10, 14, 39, 0.8);
+            border: 1px solid #00d4ff;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 200px;
+            text-align: center;
+        }
+        .note {
+            background: rgba(255, 95, 86, 0.2);
+            border: 1px solid #ff5f56;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Profile Image Placeholder</h1>
+        <p>Create a temporary profile image for your portfolio</p>
+
+        <div class="input-group">
+            <label for="initials">Your Initials:</label><br>
+            <input type="text" id="initials" value="SE" maxlength="3" placeholder="SE">
+        </div>
+
+        <canvas id="canvas" width="500" height="500"></canvas>
+
+        <div>
+            <button onclick="generateImage()">Generate Image</button>
+            <button onclick="downloadImage()">Download as profile.jpg</button>
+        </div>
+
+        <div class="note">
+            <strong>⚠️ Important:</strong> This is a temporary placeholder. Replace it with your actual photo before deploying!
+        </div>
+
+        <div class="instructions">
+            <h3>How to use:</h3>
+            <ol>
+                <li>Enter your initials above</li>
+                <li>Click "Generate Image"</li>
+                <li>Click "Download as profile.jpg"</li>
+                <li>Save the file as <code>profile.jpg</code> in your portfolio folder</li>
+                <li>Replace this with your real photo before final deployment!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function generateImage() {
+            const initials = document.getElementById('initials').value.toUpperCase() || 'SE';
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw gradient background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#00d4ff');
+            gradient.addColorStop(0.5, '#1a1f3a');
+            gradient.addColorStop(1, '#64ffda');
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw stars
+            for (let i = 0; i < 100; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const size = Math.random() * 2;
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Draw glowing circle border
+            ctx.strokeStyle = '#64ffda';
+            ctx.lineWidth = 8;
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = '#64ffda';
+            ctx.beginPath();
+            ctx.arc(250, 250, 200, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Draw initials
+            ctx.shadowBlur = 30;
+            ctx.shadowColor = '#00d4ff';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 150px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(initials, 250, 250);
+        }
+
+        function downloadImage() {
+            // Generate image first to ensure it's up to date
+            generateImage();
+
+            // Create download link
+            const link = document.createElement('a');
+            link.download = 'profile.jpg';
+            link.href = canvas.toDataURL('image/jpeg', 0.95);
+            link.click();
+        }
+
+        // Generate initial image on load
+        window.onload = generateImage;
+    </script>
+</body>
+</html>
