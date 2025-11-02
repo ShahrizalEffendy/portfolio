@@ -75,11 +75,12 @@ function initNavigation() {
 function initTypingAnimation() {
     const typingText = document.getElementById('typingText');
     const texts = [
-        'Full Stack Developer',
-        'Web Designer',
-        'Problem Solver',
-        'Creative Thinker',
-        'Tech Enthusiast'
+        'Software Developer',
+        'Big Data Analytics Graduate',
+        'Backend Developer',
+        'Database Specialist',
+        'Machine Learning Enthusiast',
+        'Full Stack Developer'
     ];
 
     let textIndex = 0;
@@ -485,6 +486,8 @@ document.head.appendChild(particleStyle);
 // ===================================
 // Console Welcome Message
 // ===================================
-console.log('%c Welcome to My Portfolio! ', 'background: linear-gradient(135deg, #00d4ff, #64ffda); color: #0a0e27; font-size: 20px; font-weight: bold; padding: 10px 20px; border-radius: 5px;');
+console.log('%c Welcome to Muhammad Shahrizal\'s Portfolio! ', 'background: linear-gradient(135deg, #00d4ff, #64ffda); color: #0a0e27; font-size: 20px; font-weight: bold; padding: 10px 20px; border-radius: 5px;');
 console.log('%c Built with passion and ice-cold precision ❄️', 'color: #64ffda; font-size: 14px;');
+console.log('%c Software Developer | Big Data Analytics Graduate', 'color: #b3f0ff; font-size: 12px;');
 console.log('%c GitHub: https://github.com/ShahrizalEffendy', 'color: #00d4ff; font-size: 12px;');
+console.log('%c Email: mshahrizaleffendy@gmail.com', 'color: #00d4ff; font-size: 12px;');
